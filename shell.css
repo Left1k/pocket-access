@@ -1,0 +1,154 @@
+:where(.lock-screen,.gate-dialog) {
+  --gate-ink:#18373f;
+  --gate-muted:#51656a;
+  --gate-river:#205765;
+  --gate-route:#aa4b35;
+  --gate-border:#cdd8d3;
+  --gate-paper:#fbfcf9;
+  color-scheme:light;
+}
+body.lock-screen,.gate-dialog {
+  color:var(--gate-ink);
+  font:400 1rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+body.lock-screen {margin:0;background:var(--gate-paper)}
+.lock-page,.gate-dialog,.lock-page *,.gate-dialog * {box-sizing:border-box}
+.lock-page {
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  min-height:100svh;
+  max-width:76rem;
+  padding-inline:max(clamp(1.25rem,5vw,4.5rem),env(safe-area-inset-left)) max(clamp(1.25rem,5vw,4.5rem),env(safe-area-inset-right));
+  margin:auto;
+}
+.gate-bar,.gate-footer {display:flex;align-items:center;justify-content:space-between;gap:1.25rem}
+.gate-bar {padding-block:max(1.35rem,env(safe-area-inset-top)) 1.35rem;border-bottom:1px solid var(--gate-border)}
+.gate-brand {display:inline-flex;gap:.7rem;align-items:center;font:500 clamp(1.25rem,2.4vw,1.65rem)/1.15 Georgia,serif;letter-spacing:-.03em}
+.gate-brand img {display:block;border-radius:8px;flex:none}
+.gate-main {display:grid;grid-template-columns:minmax(11rem,1fr) minmax(0,2.15fr);gap:clamp(2rem,7vw,7.5rem);align-items:start;margin-block:auto;padding-block:clamp(3rem,12vh,8rem)}
+.gate-steps {list-style:none;padding:0;margin:.55rem 0 0;color:var(--gate-muted);font-size:.95rem;line-height:1.3}
+.gate-steps li {position:relative;padding-left:1.65rem;padding-bottom:1.65rem;overflow-wrap:anywhere}
+.gate-steps li:last-child {padding-bottom:0}
+.gate-steps li:not(:last-child)::after {content:"";position:absolute;top:.7rem;bottom:-.6rem;left:5px;width:1px;background:var(--gate-border)}
+.gate-steps li::before {content:"";position:absolute;left:0;top:.32rem;z-index:1;width:11px;height:11px;box-sizing:border-box;border:1px solid #80938c;border-radius:50%;background:var(--gate-paper)}
+.gate-steps li[aria-current] {font-weight:700;color:var(--gate-ink)}
+.gate-steps li[aria-current]::before {border:3px solid var(--gate-route)}
+.gate-steps li.is-past::before {background:var(--gate-river);border-color:var(--gate-river)}
+.gate-task {width:100%;max-width:37.5rem;min-width:0}
+.gate-task h1 {margin:0;font:500 clamp(2.15rem,4.8vw,4rem)/1.08 Georgia,serif;letter-spacing:-.045em;text-wrap:balance;overflow-wrap:break-word}
+.gate-task h1:focus {outline:none}
+.gate-intro {max-width:36rem;margin:1.15rem 0 1.75rem;color:var(--gate-muted);font-size:clamp(1rem,1.6vw,1.15rem)}
+.device-code {margin:0 0 1.4rem}
+.device-code dt {color:var(--gate-muted);font-size:.875rem}
+.device-code dd {margin:.2rem 0 0;font:600 clamp(.98rem,4vw,1.15rem)/1.4 ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:.025em;overflow-wrap:anywhere}
+.gate-actions {display:flex;align-items:center;gap:.35rem 1.1rem;flex-wrap:wrap}
+:is(.lock-page,.gate-dialog) :is(button,input,textarea,summary) {font:inherit;touch-action:manipulation}
+:is(.lock-page,.gate-dialog) :is(button,a,input,textarea,label,summary) {-webkit-tap-highlight-color:transparent}
+:is(.lock-page,.gate-dialog) button {-webkit-user-select:none;user-select:none}
+:is(.lock-page,.gate-dialog) button {cursor:pointer}
+:is(.lock-page,.gate-dialog) :is(button,input,textarea,a,summary):focus-visible {outline:3px solid #9c442e;outline-offset:3px}
+:is(.lock-page,.gate-dialog) .gate-primary {
+  appearance:none;border:0;border-radius:7px;min-height:48px;max-width:100%;
+  padding:.65rem 1.25rem;background:var(--gate-river);color:#fff;font:650 1rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+@media (hover:hover) {:is(.lock-page,.gate-dialog) .gate-primary:not(:disabled):hover {background:#143f49}}
+:is(.lock-page,.gate-dialog) button:disabled {opacity:.55;cursor:default}
+:is(.lock-page,.gate-dialog) .gate-link {
+  display:inline-flex;align-items:center;min-height:44px;background:transparent;border:0;
+  padding:.45rem 0;color:var(--gate-river);font:600 .94rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  text-align:left;text-decoration:underline;text-decoration-color:#9bb3b4;text-underline-offset:.2em;
+}
+@media (hover:hover) {:is(.lock-page,.gate-dialog) .gate-link:hover {text-decoration-color:currentColor}}
+.gate-bar .gate-link,.gate-footer .gate-link {text-decoration:none}
+@media (hover:hover) {.gate-bar .gate-link:hover,.gate-footer .gate-link:hover {text-decoration:underline}}
+.gate-form {width:100%;max-width:32rem}
+.gate-disclosure {
+  width:100%;max-width:32rem;min-width:0;margin:1.15rem 0 0;
+  border-block:1px solid var(--gate-border);
+}
+:is(.lock-page,.gate-dialog) .gate-disclosure>summary {
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  min-height:48px;padding:.65rem .15rem;list-style:none;cursor:pointer;
+  color:var(--gate-ink);font-weight:600;line-height:1.4;-webkit-user-select:none;user-select:none;
+}
+.gate-disclosure>summary::marker {content:""}
+.gate-disclosure>summary::-webkit-details-marker {display:none}
+.gate-disclosure>summary::after {
+  content:"";box-sizing:border-box;flex:0 0 .56rem;height:.56rem;margin-inline-end:.35rem;
+  border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-.12rem) rotate(45deg);
+}
+.gate-disclosure[open]>summary::after {transform:translateY(.12rem) rotate(225deg)}
+@media (hover:hover) {.gate-disclosure>summary:hover {color:var(--gate-river)}}
+.gate-disclosure-body {padding:0 0 .8rem}
+:is(.lock-page,.gate-dialog) .gate-disclosure textarea[readonly] {
+  display:block;width:100%;max-width:100%;min-width:0;min-height:4.7rem;margin:0;
+  padding:.55rem .7rem;border:1px solid var(--gate-border);border-radius:5px;
+  background:#f3f6f1;color:var(--gate-ink);font:400 1rem/1.45 ui-monospace,Menlo,Consolas,monospace;
+  overflow-wrap:anywhere;resize:vertical;
+}
+.gate-disclosure-body .gate-link {margin-block-start:.2rem}
+.gate-disclosure-body .gate-feedback:not(:empty) {margin-block:.15rem 0}
+:is(.gate-form,.gate-dialog) label {display:block;font-weight:650;margin-bottom:.3rem}
+:is(.gate-form,.gate-dialog) :is(input,textarea) {max-width:100%;width:100%;min-width:0;background:white;color:var(--gate-ink);border:1px solid #82948d;border-radius:6px;padding:.65rem .82rem;display:block;margin:0 0 1rem;line-height:1.4}
+:is(.gate-form,.gate-dialog) input {min-height:48px}
+:is(.gate-form,.gate-dialog) textarea {resize:vertical;min-height:3.25rem}
+:is(.gate-form,.gate-dialog) textarea[readonly] {background:#f3f6f1;overflow-wrap:anywhere}
+:is(.gate-form,.gate-dialog) textarea::placeholder {color:#576769}
+.gate-feedback:not(:empty),#availability {color:var(--gate-muted);font-size:1rem;margin:1rem 0 0;overflow-wrap:anywhere}
+.gate-feedback.is-error:not(:empty),#availability {color:#8e3b2b}
+.gate-feedback:empty {display:none}
+.gate-footer {border-top:1px solid var(--gate-border);padding-block:.8rem max(.8rem,env(safe-area-inset-bottom));color:var(--gate-muted);font-size:.88rem}
+.gate-footer .gate-link {flex:none}
+.gate-dialog {
+  width:min(30rem,calc(100% - 2rem));max-width:100%;max-height:calc(100dvh - 2rem);
+  margin:auto;padding:1.35rem 1.5rem 1.5rem;overflow:auto;overscroll-behavior:contain;
+  border:1px solid var(--gate-border);border-radius:11px;background:var(--gate-paper);
+  box-shadow:0 16px 70px #112c3326;
+}
+dialog.gate-dialog::backdrop {background:#18383f60}
+.gate-dialog-head {display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin:0 0 .95rem}
+.gate-dialog .gate-dialog-head h2 {margin:.3rem 0 0;color:var(--gate-ink);font:500 clamp(1.5rem,4vw,1.95rem)/1.14 Georgia,serif;letter-spacing:-.025em}
+.gate-dialog h2[tabindex="-1"]:focus {outline:none}
+.gate-dialog .gate-close {min-width:44px;min-height:44px;display:grid;place-items:center;flex:none;margin:-.2rem -.45rem 0 0;background:transparent;border:0;color:var(--gate-ink);font:300 1.8rem/1 system-ui}
+@media (hover:hover) {.gate-dialog .gate-close:hover {background:#e8eeea}}
+.gate-dialog p:not(.gate-feedback) {margin:0 0 1rem;color:var(--gate-muted);line-height:1.5}
+.gate-dialog p:last-child {margin-bottom:0}
+.gate-dialog .gate-instructions {margin:1rem 0}
+.gate-dialog .gate-disclosure + .gate-disclosure {border-top:0;margin-top:0}
+.gate-dialog .gate-disclosure + p:not(.gate-feedback) {margin-top:1rem}
+.gate-dialog .gate-disclosure .gate-instructions {margin:.15rem 0 .95rem}
+.gate-dialog dt {font-weight:650}
+.gate-dialog dd {margin:.15rem 0 1rem}
+.gate-menu {display:flex;flex-direction:column;align-items:flex-start}
+.gate-menu #lock-trip {color:#873925}
+:is(.lock-page,.gate-dialog) [hidden] {display:none!important}
+@media (max-width:680px) {
+  .gate-main {grid-template-columns:1fr;gap:2rem;padding-block:clamp(2rem,8vh,4.5rem);margin-block:0 auto}
+  .gate-steps {display:flex;gap:0;max-width:25rem;margin:0;font-size:.8rem}
+  .gate-steps li,.gate-steps li:last-child {flex:1;padding:1.45rem .28rem 0 0}
+  .gate-steps li:not(:last-child)::after {top:5px;left:5px;right:-5px;bottom:auto;height:1px;width:auto}
+  .gate-steps li::before {top:0}
+  .gate-bar {padding-block:max(.65rem,env(safe-area-inset-top)) .65rem}
+  .gate-intro {margin: .9rem 0 1.45rem}
+  .gate-footer {align-items:center;gap:.8rem}
+}
+@media (max-width:420px) {
+  .gate-bar {gap:.4rem}
+  .gate-brand img {width:32px;height:32px}
+  .gate-actions {flex-direction:column;align-items:flex-start;gap:.2rem}
+  .gate-actions .gate-primary,.gate-form>.gate-primary {width:100%}
+  .gate-actions .gate-link {align-self:center;text-align:center}
+  .gate-dialog {padding:1rem 1.12rem 1.2rem;width:calc(100% - 1.2rem);max-height:calc(100dvh - 1.2rem)}
+}
+@media (max-height:510px) and (min-width:681px) {.gate-main{padding-block:1.5rem}}
+@media (min-width:681px) and (hover:hover) and (pointer:fine) {
+  .gate-main {margin-block:0 auto}
+}
+@media (forced-colors:none) {
+  html[data-atlas-input="pointer"] :is(.lock-page,.gate-dialog) :is(button,a,input,textarea,summary,[tabindex]):focus {outline:none}
+  html[data-atlas-input="pointer"] :is(.lock-page,.gate-dialog) :is(input,textarea):focus {border-color:var(--gate-river)}
+}
+:is(.gate-form,.gate-dialog) :is(input,textarea)[aria-invalid="true"] {border-color:#9c442e}
+@media (forced-colors:active) {.gate-steps li[aria-current]::before{border-color:Highlight}.gate-primary{border:1px solid ButtonText!important}}

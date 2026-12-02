@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru" class="lock-screen">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-T+ahv60gDLb0iyPaBY72h6kiQrWp2ySW5dd1NIcGMn8=' 'sha256-OKXsBsHS/KMoBCkQLIOxlK6g8eVBYQs6M6mYPT5rdac=' 'sha256-JcB5fxG40tIj9iihR6lSXbYFV2q09fQL+t8OImDfzKE=' 'sha256-6t57q94dqo1+Np43Zyy4eooLTCqFAzcR5W7HNaGc/dA=' 'sha256-h40zQkzM8hAahEPiAqH8sZRw6EtZtdKnwr0PJby1u/U=' 'sha256-hF1kRnPfVdiT5zyKNtBm/muU3Ra4QAUnQTg9Zbel9F4=' 'sha256-xQHXuOuGUl/JiF2oChlel3TASDdmKddMVWhQu/RXpuQ=' 'sha256-5X4E6ypYv9WFbcUL9zocDPfwwNiG+W5ML0WkjTrlOfM=' 'sha256-8afQm9BzcU4cUHTEmWHdAL9krbnOFeoxmjQf7/87IWs=' 'sha256-YI0Hua7E6hbsjijxwN8SGKKT3UXqQqbn/IWP7skNbdE=' 'sha256-X19kus92myJJ6GHygiO6yfbwbRWk3tBB3+5nVjCNobs=' 'sha256-9QZuyZ2YB7/LjuYLqxRDZsxN1Mqf6f3ATKCuVg8u9p0=' 'sha256-dP+M2d9vhwzGfcCJP2YgAjkswElAQKUxIBNrn3cEs9w=' 'sha256-kMPqnZgOamzQZegQDE0I4OV6qYym7seUwgwcZEFoRf0=' 'sha256-qSgx5sztcXW+N1EYm+Nn6uhsfF7o+kRIYFN+kXmkWnk=' 'sha256-haIn2ppsqcLRM/WpyxwsM/4giLphJA3ubXr369Q9Lto=' 'sha256-aUhL/JyWh2/X1L7UqdbRB3IhPCkGAHF8XoILYn3t6y8=' 'sha256-Frc6VdTKoEdNq9HFrH+KU4018vwMOwoW2er+ncNpVWI=' 'sha256-p9TlVxfrSaaj5tmruKhGYkNq8O0dk2EaN3QDXOkyU1c=' 'sha256-BZydMyZREaU1LILIhRuZqNi+wBFrY2SOdOBTQl0MXIY=' 'sha256-EOndjn98wQH2UysDs1KozSt8OF1T6vSLiJXvRBzJKiE=' 'sha256-htkjXTQoDWZ8ydEItMzh3n5E33EtkSi92iVqBUGmi9k=' 'sha256-DZtjqwvyoTfqgg+eYvpCYQ2V+iEjbG9A8bHjc7SbZ+c=' 'sha256-7WlLZQC9rpIVfFqigwJuVXZnAdUJ25uYxwea8K3+Gu0=' 'sha256-rgGGAxqYddnwJHUxjmE+E7NWq5eVKfhjajtEGmQERJk=' 'sha256-juVlxo1BSFSiUriBIufwOKIbqpHGMc0R08RfiZQkELg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbfcf9">
+  <meta name="description" content="Вход с подтверждённого устройства.">
+  <meta name="referrer" content="no-referrer">
+  <title>Личный доступ</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./shell.css">
+  <meta name="robots" content="noindex,nofollow">
+  <script defer src="./device.js"></script>
+  <script defer src="./shell.js"></script>
+</head>
+<body class="lock-screen">
+  <div class="lock-page">
+    <header class="gate-bar">
+      <div class="gate-brand"><img src="./favicon.svg" width="38" height="38" alt=""><span>Личный доступ</span></div>
+      <button id="open-install" class="gate-link" type="button" aria-haspopup="dialog">Как установить</button>
+    </header>
+    <main class="gate-main">
+      <ol class="gate-steps" aria-label="Шаги первого входа">
+        <li aria-current="step">Запрос</li>
+        <li>Ответ</li>
+        <li>Пароль</li>
+      </ol>
+      <div class="gate-task">
+        <h1 id="gate-title" tabindex="-1">Подключить устройство</h1>
+        <p id="access-hint" class="gate-intro">Передайте ссылку владельцу. Владелец сверит код с экраном вашего устройства.</p>
+        <dl id="fingerprint-panel" class="device-code" hidden>
+          <dt>Код для личной сверки</dt>
+          <dd id="device-fingerprint" dir="ltr"></dd>
+        </dl>
+        <div id="pair-panel" class="gate-actions">
+          <button id="copy-request" class="gate-primary" type="button" disabled>Скопировать запрос</button>
+          <button id="have-approval" class="gate-link" type="button" disabled>Ввести ответ владельца</button>
+        </div>
+        <form id="enter-approval" class="gate-form" method="post" hidden>
+          <label for="approval-input">Ответ владельца</label>
+          <textarea id="approval-input" rows="2" maxlength="1024" placeholder="Вставьте ответ сюда" spellcheck="false" autocapitalize="none" autocomplete="off" aria-describedby="message" required></textarea>
+          <div class="gate-actions">
+            <button id="apply-approval" class="gate-primary" type="submit">Подтвердить устройство</button>
+          </div>
+        </form>
+        <details id="request-details" class="gate-disclosure" hidden>
+          <summary id="show-request">Текст запроса</summary>
+          <div class="gate-disclosure-body">
+            <textarea id="pair-request" aria-label="Ссылка для владельца" rows="3" readonly spellcheck="false" autocapitalize="none" dir="ltr"></textarea>
+            <button id="copy-manually" class="gate-link" type="button">Скопировать ссылку</button>
+            <p id="request-feedback" class="gate-feedback" role="status"></p>
+          </div>
+        </details>
+        <form id="unlock" class="gate-form" method="post" hidden>
+          <label for="pass">Пароль</label>
+          <input id="pass" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required aria-describedby="message">
+          <div class="gate-actions">
+            <button id="open-trip" class="gate-primary" type="submit" disabled>Войти</button>
+            <button id="change-approval" class="gate-link" type="button">Ввести другой ответ</button>
+          </div>
+        </form>
+        <p id="message" class="gate-feedback" role="status" aria-live="polite"></p>
+        <p id="availability" hidden>Откройте ссылку через HTTPS в актуальной версии Safari, Chrome, Edge или Firefox.</p>
+        <noscript><p>Для входа разрешите JavaScript в браузере.</p></noscript>
+      </div>
+    </main>
+    <footer class="gate-footer">
+      <span id="offline-state" role="status">Проверяем готовность к работе без сети…</span>
+    </footer>
+  </div>
+  <dialog id="install-guide" class="gate-dialog" aria-labelledby="install-title">
+    <div class="gate-dialog-head"><h2 id="install-title">На главный экран</h2><button class="gate-close" type="button" aria-label="Закрыть установку">×</button></div>
+    <button id="install-action" class="gate-primary" type="button" hidden>Установить приложение</button>
+    <details id="install-on-phone" class="gate-disclosure">
+      <summary>На телефоне</summary>
+      <dl class="gate-instructions">
+        <dt>iPhone</dt><dd>В Safari откройте «Поделиться» → «На экран Домой» → «Добавить». Если появится «Открыть как веб-приложение», включите этот параметр.</dd>
+        <dt>Android</dt><dd>В меню Chrome выберите «Добавить на главный экран» → «Установить».</dd>
+      </dl>
+    </details>
+    <details id="install-on-computer" class="gate-disclosure">
+      <summary>На компьютере</summary>
+      <dl class="gate-instructions">
+        <dt>Safari на Mac</dt><dd>В macOS Sonoma 14 или новее выберите «Файл» → «Добавить в Dock» → «Добавить».</dd>
+        <dt>Chrome</dt><dd>В меню ⋮ выберите «Транслировать, сохранить, поделиться» → «Установить страницу как приложение».</dd>
+        <dt>Edge</dt><dd>В меню … выберите «Другие инструменты» → «Приложения» и установите этот сайт как приложение.</dd>
+      </dl>
+    </details>
+    <p>Для первого входа запустите приложение с иконки при подключении к интернету. Отправьте запрос и дождитесь сообщения «Готово к работе без сети».</p>
+  </dialog>
+  <dialog id="trip-access-panel" class="gate-dialog" aria-labelledby="access-heading">
+    <div class="gate-dialog-head"><h2 id="access-heading">Доступ на устройстве</h2><button class="gate-close" type="button" aria-label="Закрыть окно доступа">×</button></div>
+    <p id="trip-cache-state" role="status"></p>
+    <div class="gate-menu">
+      <button id="access-install" class="gate-link" type="button">Как установить приложение</button>
+      <button id="lock-trip" class="gate-link" type="button">Заблокировать на этом устройстве</button>
+    </div>
+  </dialog>
+</body></html>
