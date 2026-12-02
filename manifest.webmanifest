@@ -1,9 +1,8 @@
 {
   "id": "./",
   "lang": "ru",
-  "name": "Личный доступ",
-  "short_name": "Личный доступ",
-  "description": "Вход с подтверждённого устройства.",
+  "name": "Вход",
+  "short_name": "Вход",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

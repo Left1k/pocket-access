@@ -1,6 +1,6 @@
 'use strict';
 
-const RELEASE = 'dda17f13e69ecb84d1aa';
+const RELEASE = '28da2e8198537c8712dc';
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'trip-pocket:' + scope.pathname + ':';
 const cacheName = cachePrefix + RELEASE;

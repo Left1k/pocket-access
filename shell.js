@@ -91,6 +91,10 @@
     } catch { return false; }
   }
   function showStage(step,focus=false) {
+    const page=document.querySelector('.lock-page');
+    page.removeAttribute('data-entry');
+    for (const element of page.querySelectorAll('.gate-bar,.gate-steps,.gate-footer,#access-hint')) element.hidden=false;
+    $('start-entry').hidden=true;
     const titles=['Подключить устройство','Подтвердить устройство','Войти'];
     const hints=[
       'Передайте ссылку владельцу. Владелец сверит код с экраном вашего устройства.',
@@ -99,6 +103,15 @@
     ];
     $('gate-title').textContent=titles[step];
     $('access-hint').textContent=hints[step];
+    if(step!==2){
+      const share=new URL(base);
+      share.searchParams.set('access','1');
+      share.hash=new URLSearchParams({request:approval.request}).toString();
+      $('pair-request').value=share.href;
+      $('device-fingerprint').textContent=approval.fingerprint;
+      $('copy-request').disabled=false;
+      $('have-approval').disabled=false;
+    }
     ['pair-panel','enter-approval','unlock'].forEach((id,index)=>{$(id).hidden=index!==step;});
     $('fingerprint-panel').hidden=step===2;
     $('request-details').hidden=step===2;
@@ -287,25 +300,31 @@
     finally{button.disabled=false;}
   };
   async function openSaved(session) {
-    $('access-hint').textContent='Открываем сохранённые данные…';
     try {const p=await packet();await openAtlas(await decode(session,p));}
-    catch(error) {showMessage(error.cause==='preferences'?error.message:'Не получилось открыть сохранённую копию. Подключитесь к сети и откройте приложение ещё раз.','message',true);}
+    catch(error) {
+      showStage(2);
+      showMessage(error.cause==='preferences'?error.message:'Не получилось открыть сохранённую копию. Подключитесь к сети и откройте приложение ещё раз.','message',true);
+    }
   }
-  async function start() {
-    if(!api || !window.isSecureContext || !crypto.subtle || !window.indexedDB) { $('pair-panel').hidden=true;$('availability').hidden=false;return; }
+  async function start(interactive=false) {
+    const button=$('start-entry');
+    button.disabled=true;
+    if(!api || !window.isSecureContext || !window.crypto?.subtle || !window.indexedDB) {
+      $('availability').hidden=!interactive;
+      button.disabled=false;
+      return;
+    }
     try {
       approval=await api.open();
-      const share=new URL(base);
-      share.searchParams.set('access','1');
-      share.hash=new URLSearchParams({request:approval.request}).toString();
-      $('pair-request').value=share.href;
-      $('device-fingerprint').textContent=approval.fingerprint;
-      $('copy-request').disabled=false;
-      $('have-approval').disabled=false;
-      showStage(approval.approved?2:0);
-      const session=await api.resumeSession();
-      if(session)await openSaved(session);
-    } catch {showMessage('Браузер не смог сохранить ключ устройства. Разрешите хранение данных и откройте приложение снова.','message',true);}
+      if(approval.approved){
+        const session=await api.resumeSession();
+        if(session)await openSaved(session);
+        else showStage(2,interactive);
+      }else if(interactive)showStage(0,true);
+    } catch {
+      if(interactive)showMessage('Браузер не смог сохранить ключ устройства. Разрешите хранение данных и повторите попытку.','message',true);
+    } finally {button.disabled=false;}
   }
+  $('start-entry').onclick=()=>start(true);
   start();
 })();
